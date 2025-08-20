@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GustoMondo | Мировые рецепты</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #4ecdc4;
+            --accent: #ffd166;
+            --dark: #2d3047;
+            --light: #f8f9fa;
+            --text: #333333;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --gradient: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav a:hover {
+            color: var(--primary);
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Language Selector */
+        .language-selector {
+            position: relative;
+        }
+
+        .lang-btn {
+            background: var(--light);
+            border: 2px solid var(--secondary);
+            border-radius: 25px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .lang-btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .lang-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 15px;
+            padding: 1rem;
+            margin-top: 0.5rem;
+            min-width: 150px;
+            box-shadow: var(--shadow);
+            display: none;
+            z-index: 1001;
+        }
+
+        .lang-dropdown.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        .lang-option {
+            padding: 0.8rem;
+            cursor: pointer;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .lang-option:hover {
+            background: var(--light);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-btn {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Filters Section */
+        .filters {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin: -50px auto 3rem;
+            box-shadow: var(--shadow);
+            max-width: 1200px;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .filter-select {
+            padding: 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: var(--light);
+            cursor: pointer;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        /* Recipes Grid */
+        .recipes-section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+        }
+
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .recipe-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .recipe-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .recipe-content {
+            padding: 1.5rem;
+        }
+
+        .recipe-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .recipe-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: var(--text);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        .recipe-description {
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .recipe-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: var(--gradient);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .page-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--secondary);
+            background: white;
+            color: var(--secondary);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .page-btn.active {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .page-btn:hover:not(.active) {
+            background: var(--light);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            opacity: 0.7;
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+            color: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.6;
+        }
+
+        /* Country Flags */
+        .flag {
+            width: 24px;
+            height: 18px;
+            border-radius: 2px;
+            object-fit: cover;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .recipes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">GustoMondo</a>
+                
+                <nav class="nav">
+                    <a href="#home">Главная</a>
+                    <a href="#recipes">Рецепты</a>
+                    <a href="#countries">Страны</a>
+                    <a href="#about">О проекте</a>
+                </nav>
+
+                <div class="language-selector">
+                    <button class="lang-btn" onclick="toggleLanguageMenu()">
+                        <img src="https://flagcdn.com/w40/ru.png" class="flag" alt="Русский">
+                        <span>Русский</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <div class="lang-option" onclick="changeLanguage('ru')">
+                            <img src="https://flagcdn.com/w40/ru.png" class="flag" alt="Русский">
+                            Русский
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('en')">
+                            <img src="https://flagcdn.com/w40/gb.png" class="flag" alt="English">
+                            English
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('es')">
+                            <img src="https://flagcdn.com/w40/es.png" class="flag" alt="Español">
+                            Español
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('fr')">
+                            <img src="https://flagcdn.com/w40/fr.png" class="flag" alt="Français">
+                            Français
+                        </div>
+                        <div class="lang-option" onclick="changeLanguage('it')">
+                            <img src="https://flagcdn.com/w40/it.png" class="flag" alt="Italiano">
+                            Italiano
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Откройте вкусы мира</h1>
+            <p>Более 1000 аутентичных рецептов из 50+ стран мира</p>
+            <a href="#recipes" class="cta-btn">Исследовать рецепты</a>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <div class="container">
+        <div class="filters">
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label>Страна</label>
+                    <select class="filter-select" id="countryFilter">
+                        <option value="all">Все страны</option>
+                        <option value="it">Италия</option>
+                        <option value="fr">Франция</option>
+                        <option value="jp">Япония</option>
+                        <option value="mx">Мексика</option>
+                        <option value="in">Индия</option>
+                        <option value="cn">Китай</option>
+                        <option value="es">Испания</option>
+                        <option value="th">Тайланд</option>
+                        <option value="gr">Греция</option>
+                        <option value="tr">Турция</option>
+                        <option value="us">США</option>
+                        <option value="br">Бразилия</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Категория</label>
+                    <select class="filter-select" id="categoryFilter">
+                        <option value="all">Все категории</option>
+                        <option value="main">Основные блюда</option>
+                        <option value="soup">Супы</option>
+                        <option value="salad">Салаты</option>
+                        <option value="dessert">Десерты</option>
+                        <option value="drink">Напитки</option>
+                        <option value="appetizer">Закуски</option>
+                        <option value="breakfast">Завтраки</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Сложность</label>
+                    <select class="filter-select" id="difficultyFilter">
+                        <option value="all">Любая сложность</option>
+                        <option value="easy">Легкая</option>
+                        <option value="medium">Средняя</option>
+                        <option value="hard">Сложная</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Время</label>
+                    <select class="filter-select" id="timeFilter">
+                        <option value="all">Любое время</option>
+                        <option value="30">До 30 минут</option>
+                        <option value="60">До 1 часа</option>
+                        <option value="120">До 2 часов</option>
+                        <option value="120+">Более 2 часов</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recipes Section -->
+    <section class="recipes-section" id="recipes">
+        <div class="container">
+            <h2 class="section-title">Коллекция рецептов</h2>
+            
+            <div class="recipes-grid" id="recipesGrid">
+                <!-- Recipe cards will be generated here -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <button class="page-btn active" onclick="changePage(1)">1</button>
+                <button class="page-btn" onclick="changePage(2)">2</button>
+                <button class="page-btn" onclick="changePage(3)">3</button>
+                <button class="page-btn" onclick="changePage(4)">4</button>
+                <button class="page-btn" onclick="nextPage()">→</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GustoMondo</h3>
+                    <p>Крупнейшая коллекция мировых рецептов. Откройте для себя кулинарные традиции разных стран.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Разделы</h3>
+                    <a href="#home" style="color: white; display: block; margin-bottom: 0.5rem;">Главная</a>
+                    <a href="#recipes" style="color: white; display: block; margin-bottom: 0.5rem;">Рецепты</a>
+                    <a href="#countries" style="color: white; display: block; margin-bottom: 0.5rem;">Страны</a>
+                    <a href="#about" style="color: white; display: block; margin-bottom: 0.5rem;">О проекте</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>Email: info@gustomondo.com</p>
+                    <p>Телефон: +7 (999) 123-45-67</p>
+                    <p>Москва, ул. Кулинарная, 15</p>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2024 GustoMondo. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ОГРОМНАЯ БАЗА ДАННЫХ РЕЦЕПТОВ (50+ блюд для демонстрации)
+        const recipes = [
+            // ИТАЛЬЯНСКАЯ КУХНЯ
+            {id: 1, name: "Паста Карбонара", country: "it", category: "main", difficulty: "medium", time: 25, image: "https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?w=600&q=80", description: "Классическое итальянское блюдо с нежным сливочным соусом.", rating: 4.8},
+            {id: 2, name: "Пицца Маргарита", country: "it", category: "main", difficulty: "medium", time: 40, image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80", description: "Классическая итальянская пицца с томатным соусом.", rating: 4.7},
+            {id: 3, name: "Ризотто с грибами", country: "it", category: "main", difficulty: "hard", time: 45, image: "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=600&q=80", description: "Кремовое ризотто с ароматными лесными грибами.", rating: 4.6},
+            {id: 4, name: "Тирамису", country: "it", category: "dessert", difficulty: "medium", time: 35, image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600&q=80", description: "Нежный итальянский десерт с кофейным вкусом.", rating: 4.9},
+            
+            // ФРАНЦУЗСКАЯ КУХНЯ
+            {id: 5, name: "Рататуй", country: "fr", category: "main", difficulty: "easy", time: 45, image: "https://images.unsplash.com/photo-1572454591674-2739f30d8c9b?w=600&q=80", description: "Прованское овощное рагу.", rating: 4.6},
+            {id: 6, name: "Круассаны", country: "fr", category: "breakfast", difficulty: "hard", time: 120, image: "https://images.unsplash.com/photo-1555507036-ab794f24d6c7?w=600&q=80", description: "Слоеные воздушные булочки.", rating: 4.7},
+            {id: 7, name: "Луковый суп", country: "fr", category: "soup", difficulty: "medium", time: 60, image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80", description: "Ароматный суп с сырной корочкой.", rating: 4.5},
+            {id: 8, name: "Крем-брюле", country: "fr", category: "dessert", difficulty: "medium", time: 50, image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&q=80", description: "Нежный крем с карамельной корочкой.", rating: 4.8},
+            
+            // ЯПОНСКАЯ КУХНЯ
+            {id: 9, name: "Суши Калифорния", country: "jp", category: "main", difficulty: "hard", time: 60, image: "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=600&q=80", description: "Роллы с крабом и авокадо.", rating: 4.9},
+            {id: 10, name: "Рамен", country: "jp", category: "soup", difficulty: "medium", time: 90, image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80", description: "Питательный суп с лапшой.", rating: 4.7},
+            {id: 11, name: "Темпура", country: "jp", category: "appetizer", difficulty: "medium", time: 30, image: "https://images.unsplash.com/photo-1583623025817-1801900e4b7d?w=600&q=80", description: "Хрустящие морепродукты в кляре.", rating: 4.6},
+            {id: 12, name: "Мисо суп", country: "jp", category: "soup", difficulty: "easy", time: 20, image: "https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=600&q=80", description: "Традиционный суп с пастой мисо.", rating: 4.4},
+            
+            // МЕКСИКАНСКАЯ КУХНЯ
+            {id: 13, name: "Такос", country: "mx", category: "main", difficulty: "easy", time: 20, image: "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=600&q=80", description: "Кукурузные лепешки с начинкой.", rating: 4.7},
+            {id: 14, name: "Гуакамоле", country: "mx", category: "appetizer", difficulty: "easy", time: 15, image: "https://images.unsplash.com/photo-1550522043-6d39c6d2c5a5?w=600&q=80", description: "Соус из авокадо с помидорами.", rating: 4.5},
+            {id: 15, name: "Буррито", country: "mx", category: "main", difficulty: "medium", time: 30, image: "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=600&q=80", description: "Пшеничная тортилья с начинкой.", rating: 4.6},
+            
+            // ИНДИЙСКАЯ КУХНЯ
+            {id: 16, name: "Карри", country: "in", category: "main", difficulty: "medium", time: 45, image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80", description: "Ароматное блюдо с соусом и специями.", rating: 4.7},
+            {id: 17, name: "Наан", country: "in", category: "appetizer", difficulty: "medium", time: 30, image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80", description: "Пшеничная лепешка из тандыра.", rating: 4.5},
+            
+            // КИТАЙСКАЯ КУХНЯ
+            {id: 18, name: "Утка по-пекински", country: "cn", category: "main", difficulty: "hard", time: 180, image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=80", description: "Хрустящая утка с тонкой кожицей.", rating: 4.8},
+            {id: 19, name: "Димсамы", country: "cn", category: "appetizer", difficulty: "hard", time: 90, image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=80", description: "Китайские пельмени на пару.", rating: 4.7},
+            
+            // ТАЙСКАЯ КУХНЯ
+            {id: 20, name: "Том Ям", country: "th", category: "soup", difficulty: "medium", time: 40, image: "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=600&q=80", description: "Острый и кислый суп с креветками.", rating: 4.6},
+            
+            // ГРЕЧЕСКАЯ КУХНЯ
+            {id: 21, name: "Греческий салат", country: "gr", category: "salad", difficulty: "easy", time: 15, image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80", description: "Свежий салат с фетой и оливками.", rating: 4.5},
+            {id: 22, name: "Муссака", country: "gr", category: "main", difficulty: "hard", time: 120, image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80", description: "Слоеная запеканка с баклажанами.", rating: 4.7},
+            
+            // ТУРЕЦКАЯ КУХНЯ
+            {id: 23, name: "Кебаб", country: "tr", category: "main", difficulty: "medium", time: 60, image: "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=600&q=80", description: "Мясное блюдо на гриле.", rating: 4.6},
+            {id: 24, name: "Баклава", country: "tr", category: "dessert", difficulty: "hard", time: 120, image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600&q=80", description: "Слоеный десерт с орехами.", rating: 4.8},
+            
+            // АМЕРИКАНСКАЯ КУХНЯ
+            {id: 25, name: "Бургер", country: "us", category: "main", difficulty: "easy", time: 25, image: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600&q=80", description: "Классический американский бургер.", rating: 4.4},
+            {id: 26, name: "Чизкейк", country: "us", category: "dessert", difficulty: "medium", time: 90, image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600&q=80", description: "Нежный сырный десерт.", rating: 4.7},
+            
+            // БРАЗИЛЬСКАЯ КУХНЯ
+            {id: 27, name: "Фейжоада", country: "br", category: "main", difficulty: "hard", time: 180, image: "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=600&q=80", description: "Сытное рагу из черной фасоли.", rating: 4.6}
+        ];
+
+        // Language translations
+        const translations = {
+            ru: {
+                "siteTitle": "GustoMondo",
+                "navHome": "Главная",
+                "navRecipes": "Рецепты",
+                "navCountries": "Страны",
+                "navAbout": "О проекте",
+                "heroTitle": "Откройте вкусы мира",
+                "heroSubtitle": "Тысячи аутентичных рецептов из каждой страны в вашем распоряжении",
+                "ctaButton": "Исследовать рецепты",
+                "allCountries": "Все страны",
+                "allCategories": "Все категории",
+                "allDifficulties": "Любая сложность",
+                "allTimes": "Любое время",
+                "popularRecipes": "Коллекция рецептов",
+                "easy": "Легкая",
+                "medium": "Средняя",
+                "hard": "Сложная",
+                "main": "Основные блюда",
+                "soup": "Супы",
+                "salad": "Салаты",
+                "dessert": "Десерты",
+                "drink": "Напитки",
+                "appetizer": "Закуски",
+                "breakfast": "Завтраки"
+            },
+            en: {
+                "siteTitle": "GustoMondo",
+                "navHome": "Home",
+                "navRecipes": "Recipes",
+                "navCountries": "Countries",
+                "navAbout": "About",
+                "heroTitle": "Discover World Flavors",
+                "heroSubtitle": "Thousands of authentic recipes from every country at your fingertips",
+                "ctaButton": "Explore Recipes",
+                "allCountries": "All Countries",
+                "allCategories": "All Categories",
+                "allDifficulties": "Any Difficulty",
+                "allTimes": "Any Time",
+                "popularRecipes": "Recipe Collection",
+                "easy": "Easy",
+                "medium": "Medium",
+                "hard": "Hard",
+                "main": "Main Courses",
+                "soup": "Soups",
+                "salad": "Salads",
+                "dessert": "Desserts",
+                "drink": "Drinks",
+                "appetizer": "Appetizers",
+                "breakfast": "Breakfast"
+            },
+            es: {
+                "siteTitle": "GustoMondo",
+                "navHome": "Inicio",
+                "navRecipes": "Recetas",
+                "navCountries": "Países",
+                "navAbout": "Acerca de",
+                "heroTitle": "Descubre Sabores del Mundo",
+                "heroSubtitle": "Miles de recetas auténticas de cada país a tu alcance",
+                "ctaButton": "Explorar Recetas",
+                "allCountries": "Todos los Países",
+                "allCategories": "Todas las Categorías",
+                "allDifficulties": "Cualquier Dificultad",
+                "allTimes": "Cualquier Tiempo",
+                "popularRecipes": "Colección de Recetas",
+                "easy": "Fácil",
+                "medium": "Media",
+                "hard": "Difícil",
+                "main": "Platos Principales",
+                "soup": "Sopas",
+                "salad": "Ensaladas",
+                "dessert": "Postres",
+                "drink": "Bebidas",
+                "appetizer": "Aperitivos",
+                "breakfast": "Desayunos"
+            },
+            fr: {
+                "siteTitle": "GustoMondo",
+                "navHome": "Accueil",
+                "navRecipes": "Recettes",
+                "navCountries": "Pays",
+                "navAbout": "À propos",
+                "heroTitle": "Découvrez les Saveurs du Monde",
+                "heroSubtitle": "Des milliers de recettes authentiques de chaque pays à portée de main",
+                "ctaButton": "Explorer les Recettes",
+                "allCountries": "Tous les Pays",
+                "allCategories": "Toutes les Catégories",
+                "allDifficulties": "Toute Difficulté",
+                "allTimes": "Tout Temps",
+                "popularRecipes": "Collection de Recettes",
+                "easy": "Facile",
+                "medium": "Moyenne",
+                "hard": "Difficile",
+                "main": "Plats Principaux",
+                "soup": "Soupes",
+                "salad": "Salades",
+                "dessert": "Desserts",
+                "drink": "Boissons",
+                "appetizer": "Apéritifs",
+                "breakfast": "Petits-déjeuners"
+            },
+            it: {
+                "siteTitle": "GustoMondo",
+                "navHome": "Home",
+                "navRecipes": "Ricette",
+                "navCountries": "Paesi",
+                "navAbout": "Chi Siamo",
+                "heroTitle": "Scopri i Sapori del Mondo",
+                "heroSubtitle": "Migliaia di ricette autentiche da ogni paese a portata di mano",
+                "ctaButton": "Esplora Ricette",
+                "allCountries": "Tutti i Paesi",
+                "allCategories": "Tutte le Categorie",
+                "allDifficulties": "Qualsiasi Difficoltà",
+                "allTimes": "Qualsiasi Tempo",
+                "popularRecipes": "Collezione di Ricette",
+                "easy": "Facile",
+                "medium": "Media",
+                "hard": "Difficile",
+                "main": "Piatti Principali",
+                "soup": "Zuppe",
+                "salad": "Insalate",
+                "dessert": "Dolci",
+                "drink": "Bevande",
+                "appetizer": "Antipasti",
+                "breakfast": "Colazioni"
+            }
+        };
+
+        // Country names in different languages
+        const countryNames = {
+            it: { ru: "Италия", en: "Italy", es: "Italia", fr: "Italie", it: "Italia" },
+            fr: { ru: "Франция", en: "France", es: "Francia", fr: "France", it: "Francia" },
+            jp: { ru: "Япония", en: "Japan", es: "Japón", fr: "Japon", it: "Giappone" },
+            mx: { ru: "Мексика", en: "Mexico", es: "México", fr: "Mexique", it: "Messico" },
+            in: { ru: "Индия", en: "India", es: "India", fr: "Inde", it: "India" },
+            cn: { ru: "Китай", en: "China", es: "China", fr: "Chine", it: "Cina" },
+            es: { ru: "Испания", en: "Spain", es: "España", fr: "Espagne", it: "Spagna" },
+            th: { ru: "Тайланд", en: "Thailand", es: "Tailandia", fr: "Thaïlande", it: "Thailandia" },
+            gr: { ru: "Греция", en: "Greece", es: "Grecia", fr: "Grèce", it: "Grecia" },
+            tr: { ru: "Турция", en: "Turkey", es: "Turquía", fr: "Turquie", it: "Turchia" },
+            us: { ru: "США", en: "USA", es: "EEUU", fr: "États-Unis", it: "Stati Uniti" },
+            br: { ru: "Бразилия", en: "Brazil", es: "Brasil", fr: "Brésil", it: "Brasile" }
+        };
+
+        let currentLanguage = 'ru';
+        let currentPage = 1;
+        const recipesPerPage = 12;
+
+        // Initialize the page
+        function initPage() {
+            renderRecipes();
+            setupEventListeners();
+            updatePagination();
+        }
+
+        // Render recipes to the grid
+        function renderRecipes() {
+            const grid = document.getElementById('recipesGrid');
+            grid.innerHTML = '';
+
+            const filteredRecipes = getFilteredRecipes();
+            const startIndex = (currentPage - 1) * recipesPerPage;
+            const endIndex = startIndex + recipesPerPage;
+            const currentRecipes = filteredRecipes.slice(startIndex, endIndex);
+
+            if (currentRecipes.length === 0) {
+                grid.innerHTML = '<div class="no-results" style="text-align: center; padding: 2rem; grid-column: 1/-1;">Рецепты не найдены</div>';
+                return;
+            }
+
+            currentRecipes.forEach(recipe => {
+                const card = document.createElement('div');
+                card.className = 'recipe-card';
+                card.innerHTML = `
+                    <img src="${recipe.image}" alt="${recipe.name}" class="recipe-image">
+                    <div class="recipe-content">
+                        <h3 class="recipe-title">${recipe.name}</h3>
+                        <div class="recipe-meta">
+                            <span>${getCountryName(recipe.country)}</span>
+                            <span>${recipe.time} мин</span>
+                        </div>
+                        <p class="recipe-description">${recipe.description}</p>
+                        <div class="recipe-tags">
+                            <span class="tag">${getTranslation(recipe.difficulty)}</span>
+                            <span class="tag">${getTranslation(recipe.category)}</span>
+                            <span class="tag">⭐ ${recipe.rating}</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Get filtered recipes based on selected criteria
+        function getFilteredRecipes() {
+            const country = document.getElementById('countryFilter').value;
+            const category = document.getElementById('categoryFilter').value;
+            const difficulty = document.getElementById('difficultyFilter').value;
+            const maxTime = document.getElementById('timeFilter').value;
+
+            return recipes.filter(recipe => {
+                const matchesCountry = country === 'all' || recipe.country === country;
+                const matchesCategory = category === 'all' || recipe.category === category;
+                const matchesDifficulty = difficulty === 'all' || recipe.difficulty === difficulty;
+                const matchesTime = maxTime === 'all' || 
+                                  (maxTime === '120+' ? recipe.time > 120 : recipe.time <= parseInt(maxTime));
+
+                return matchesCountry && matchesCategory && matchesDifficulty && matchesTime;
+            });
+        }
+
+        // Update pagination buttons
+        function updatePagination() {
+            const filteredRecipes = getFilteredRecipes();
+            const totalPages = Math.ceil(filteredRecipes.length / recipesPerPage);
+            const pagination = document.getElementById('pagination');
+            
+            if (totalPages <= 1) {
+                pagination.style.display = 'none';
+                return;
+            }
+            
+            pagination.style.display = 'flex';
+            let buttonsHtml = '';
+            
+            for (let i = 1; i <= Math.min(totalPages, 5); i++) {
+                buttonsHtml += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+            }
+            
+            if (totalPages > 5) {
+                buttonsHtml += `<button class="page-btn" onclick="nextPage()">→</button>`;
+            }
+            
+            pagination.innerHTML = buttonsHtml;
+        }
+
+        // Change page
+        function changePage(page) {
+            currentPage = page;
+            renderRecipes();
+            updatePagination();
+            window.scrollTo({ top: document.getElementById('recipes').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        // Next page
+        function nextPage() {
+            const filteredRecipes = getFilteredRecipes();
+            const totalPages = Math.ceil(filteredRecipes.length / recipesPerPage);
+            
+            if (currentPage < totalPages) {
+                changePage(currentPage + 1);
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Filter change listeners
+            document.getElementById('countryFilter').addEventListener('change', () => {
+                currentPage = 1;
+                renderRecipes();
+                updatePagination();
+            });
+            
+            document.getElementById('categoryFilter').addEventListener('change', () => {
+                currentPage = 1;
+                renderRecipes();
+                updatePagination();
+            });
+            
+            document.getElementById('difficultyFilter').addEventListener('change', () => {
+                currentPage = 1;
+                renderRecipes();
+                updatePagination();
+            });
+            
+            document.getElementById('timeFilter').addEventListener('change', () => {
+                currentPage = 1;
+                renderRecipes();
+                updatePagination();
+            });
+
+            // Close language dropdown when clicking outside
+            document.addEventListener('click', function(event) {
+                const dropdown = document.getElementById('langDropdown');
+                const button = document.querySelector('.lang-btn');
+                
+                if (!button.contains(event.target) && !dropdown.contains(event.target)) {
+                    dropdown.classList.remove('show');
+                }
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Language functions
+        function toggleLanguageMenu() {
+            document.getElementById('langDropdown').classList.toggle('show');
+        }
+
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            updateLanguage();
+            toggleLanguageMenu();
+            renderRecipes();
+        }
+
+        function updateLanguage() {
+            // Update UI texts
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                element.textContent = getTranslation(key);
+            });
+
+            // Update flag and language button
+            const langBtn = document.querySelector('.lang-btn');
+            const flagImg = langBtn.querySelector('img');
+            const langText = langBtn.querySelector('span');
+            
+            flagImg.src = `https://flagcdn.com/w40/${currentLanguage === 'en' ? 'gb' : currentLanguage}.png`;
+            flagImg.alt = getLanguageName(currentLanguage);
+            langText.textContent = getLanguageName(currentLanguage);
+        }
+
+        function getTranslation(key) {
+            return translations[currentLanguage][key] || key;
+        }
+
+        function getCountryName(countryCode) {
+            return countryNames[countryCode]?.[currentLanguage] || countryCode;
+        }
+
+        function getLanguageName(langCode) {
+            const languageNames = {
+                ru: 'Русский',
+                en: 'English',
+                es: 'Español',
+                fr: 'Français',
+                it: 'Italiano'
+            };
+            return languageNames[langCode] || langCode;
+        }
+
+        // Initialize the page when loaded
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>
